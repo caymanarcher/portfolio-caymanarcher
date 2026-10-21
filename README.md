@@ -6,9 +6,17 @@ It represents me personally and professionally, and I hope you enjoy browsing th
 
 ## Built with
 
-- Semantic HTML5
-- CSS with design tokens, Flexbox, and Grid
-- Git and GitHub Pages
+- Semantic HTML5 and modern CSS (custom properties, Grid, `color-mix`, light/dark themes)
+- [GSAP](https://gsap.com/) + ScrollTrigger for reveal and scroll-linked animation
+- [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling
+- Fonts: Instrument Serif, Geist, and Geist Mono (Google Fonts)
+- Git and GitHub Pages (no build step: libraries load from a CDN)
+
+Animations respect `prefers-reduced-motion`, and all content stays visible if scripts fail to load.
+
+## Editing
+
+Placeholder text is highlighted in yellow on the page and marked in the HTML with `class="todo"` and `<!-- ✏️ EDIT -->` comments. Replace the text, then remove the `todo` class.
 
 ## Notes
 
