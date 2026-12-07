@@ -24,6 +24,11 @@
 
     if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
+    /* ---------- Looping cover videos: hold still for reduced motion ---------- */
+    if (reduceMotion) {
+        $$('.project-media video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+    }
+
     /* ---------- Smooth scroll ---------- */
     let lenis = null;
     if (animate && window.Lenis) {
@@ -280,7 +285,6 @@
     if (has('.hero-name .char')) intro.from('.hero-name .char', { yPercent: 115, rotate: 6, duration: 1.4, stagger: 0.045 }, 0.15);
     if (has('[data-hero-fade]')) intro.from('[data-hero-fade]', { opacity: 0, y: 40, duration: 1.2, stagger: 0.12 }, 0.6);
     if (has('.hero-photo .frame')) intro.from('.hero-photo .frame', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, 0.4);
-    if (has('.badge')) intro.from('.badge', { scale: 0, rotate: -120, duration: 1.2, ease: 'back.out(1.6)' }, 1.1);
     intro.from('.nav', { yPercent: -100, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.5);
 
     // Hero name drifts apart as you scroll away

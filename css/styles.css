@@ -451,36 +451,6 @@ h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 .hero-photo img.is-headshot { object-position: 50% 20%; }
 .hero-photo figcaption { margin-top: 0.75rem; }
 
-.badge {
-    position: absolute;
-    left: -2.75rem;
-    top: -2.75rem;
-    width: 7.5rem;
-    height: 7.5rem;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-ink);
-    z-index: 2;
-}
-.badge svg.ring {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    animation: spin 18s linear infinite;
-}
-.badge text {
-    font-family: var(--font-mono);
-    font-size: 9.6px;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
-    fill: currentColor;
-}
-.badge .badge-arrow { font-size: 1.6rem; line-height: 1; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
 .scroll-cue {
     display: none;
     align-items: center;
@@ -513,7 +483,6 @@ h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 }
 @media (max-width: 899px) {
     .hero-name { font-size: clamp(4.25rem, 21vw, 9rem); }
-    .badge { left: auto; right: -0.25rem; top: -2.5rem; width: 6.25rem; height: 6.25rem; }
     .hero-photo .frame { aspect-ratio: 4 / 4.4; }
 }
 
@@ -613,7 +582,7 @@ h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 }
 
 /* ==========================
-   9. WORK
+   9. PROJECTS
    ========================== */
 .work-head {
     display: flex;
@@ -666,7 +635,14 @@ h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
     object-position: top center;
     transition: transform 1.1s var(--ease);
 }
-.project-media:hover img { transform: scale(1.05); }
+.project-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.1s var(--ease);
+}
+.project-media:hover img,
+.project-media:hover video { transform: scale(1.05); }
 .project-media::after {
     content: "";
     position: absolute;
@@ -699,6 +675,46 @@ h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 .project:hover .project-title a { background-size: 100% 1px; }
 .project-desc { color: var(--ink-soft); max-width: 52ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.8rem; letter-spacing: 0.04em; }
+.project-links a { border-bottom: 1px solid var(--line); padding-bottom: 0.1rem; transition: border-color 0.3s var(--ease); }
+.project-links a:hover { border-color: currentColor; }
+
+/* Project category label */
+.project-category { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: -0.4rem; }
+
+/* Image placeholder for projects without a screenshot yet */
+.media-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+    background:
+        radial-gradient(circle at 20% 25%, color-mix(in srgb, var(--lilac) 65%, transparent), transparent 55%),
+        radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--mint) 55%, transparent), transparent 55%),
+        var(--bg-alt);
+}
+
+/* Collapsible project reflection */
+.project-reflection { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.project-reflection summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: color 0.3s var(--ease);
+}
+.project-reflection summary::-webkit-details-marker { display: none; }
+.project-reflection summary::after { content: "+"; font-size: 1.1rem; transition: transform 0.3s var(--ease); }
+.project-reflection[open] summary::after { transform: rotate(45deg); }
+.project-reflection summary:hover { color: var(--ink); }
+.project-reflection p { color: var(--ink-soft); max-width: 60ch; margin-top: 0.8rem; }
 
 /* Data-project placeholder visual */
 .chart-placeholder {
