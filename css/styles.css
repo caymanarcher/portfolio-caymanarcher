@@ -588,15 +588,17 @@ h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 }
 .text-link:hover { background-size: 0% 1px; background-position: 100% 100%; }
 
+/* Single centered stat; equal space above (about copy) and below (next section) */
+#about { padding-bottom: 0; }
 .stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border-top: 1px solid var(--line);
-    margin-top: clamp(3rem, 6vw, 5rem);
+    justify-items: center;
+    text-align: center;
+    margin-top: clamp(5rem, 12vw, 10rem);
 }
 .stat {
-    padding: 1.75rem 1rem 0 0;
     display: grid;
+    justify-items: center;
     gap: 0.5rem;
 }
 .stat-num {
@@ -608,7 +610,6 @@ h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 
 @media (min-width: 900px) {
     .about-grid { grid-template-columns: 1.15fr 1fr; align-items: start; }
-    .stats { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ==========================
